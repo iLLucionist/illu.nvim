@@ -53,10 +53,8 @@ require("lazy").setup({
     "cuducos/yaml.nvim",
     -- Treesitter
     {
-        "neovim-treesitter/nvim-treesitter",
-        dependencies = {
-            "neovim-treesitter/treesitter-parser-registry",
-        },
+        "nvim-treesitter/nvim-treesitter",
+        branch = "main",
         lazy = false,
         build = ":TSUpdate"
     },
@@ -82,10 +80,7 @@ require("lazy").setup({
     "hrsh7th/cmp-buffer",
     "hrsh7th/cmp-path",
     "hrsh7th/cmp-cmdline",
-    {
-        "hrsh7th/nvim-cmp",
-        commit = "2ffe79f"
-    },
+    "hrsh7th/nvim-cmp",
     -- git
     "kdheepak/lazygit.nvim",
     -- Navigation
@@ -106,7 +101,7 @@ require("lazy").setup({
     },
     {
         "mrcjkb/rustaceanvim",
-        version = "^5",
+        version = "^9",
         lazy = false,
     },
     "R-nvim/R.nvim",
@@ -874,6 +869,7 @@ local treesitter_parsers = {
     "markdown",
     "markdown_inline",
     "rnoweb",
+    "rust",
 }
 
 require("nvim-treesitter").install(treesitter_parsers)
@@ -899,6 +895,7 @@ vim.api.nvim_create_autocmd("FileType", {
         "sql",
         "markdown",
         "rnoweb",
+        "rust",
     },
     callback = function()
         vim.treesitter.start()

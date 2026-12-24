@@ -70,6 +70,10 @@ end
 
 local function assert_no_sidepanes_health_warnings()
     vim.cmd("silent checkhealth sidepanes")
+    -- Neovim 0.13+ fills the health buffer asynchronously.
+    vim.wait(10000, function()
+        return table.concat(vim.api.nvim_buf_get_lines(0, 0, -1, false), "\n"):find("sidepanes.nvim loaded", 1, true) ~= nil
+    end)
 
     local report = table.concat(vim.api.nvim_buf_get_lines(0, 0, -1, false), "\n")
 
