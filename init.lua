@@ -84,7 +84,7 @@ require("lazy").setup({
     "hrsh7th/cmp-cmdline",
     {
         "hrsh7th/nvim-cmp",
-        commit = "b356f2c"
+        commit = "2ffe79f"
     },
     -- git
     "kdheepak/lazygit.nvim",
